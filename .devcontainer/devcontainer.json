@@ -1,0 +1,35 @@
+{
+    "name": "Elixir Phoenix",
+    "dockerComposeFile": "docker-compose.yml",
+    "service": "elixir_dev",
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "jakebecker.elixir-ls",
+                "phoenixframework.phoenix",
+                "bradlc.vscode-tailwindcss",
+                "GitHub.copilot",
+                "tamasfe.even-better-toml"
+            ],
+            "settings": {
+                "elixirLS.dialyzerEnabled": true,
+                "elixirLS.fetchDeps": false,
+                "elixirLS.suggestSpecs": true,
+                "[elixir]": {
+                    "editor.formatOnSave": true
+                }
+            }
+        }
+    },
+    "forwardPorts": [4000, 5432],
+    "portsAttributes": {
+        "4000": {
+            "label": "Phoenix",
+            "onAutoForward": "notify"
+        },
+        "5432": {
+            "label": "PostgreSQL"
+        }
+    }
+}
